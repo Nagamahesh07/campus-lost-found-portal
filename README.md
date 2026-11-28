@@ -54,9 +54,6 @@ Import `postman/LostFound.postman_collection.json` into Postman (15 test cases: 
 updates, claim submission, unauthorized access). Run `npm run seed` first, then run the collection.
 
 ## Deployment
-Deployed on Render with MongoDB Atlas. Live URL: **<add your URL here>**
+Deployed on Render with MongoDB Atlas. Live URL:https://campus-lost-found-portal-4.onrender.com/
 Note: free hosting has temporary disk storage, so uploaded images may disappear after a restart. Seed items have no images.
 
-## AI-use disclosure
-<Edit to match your instructor's policy.> AI assistance (Claude by Anthropic) was used to help generate the project
-scaffold and code. I reviewed, tested and understand the submitted code and can explain and modify it.
