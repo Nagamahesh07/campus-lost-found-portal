@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/items"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+body:
+  type: text
+  content: |-
+    {
+      "title": "Postman Test Wallet",
+      "type": "found",
+      "category": "Accessories",
+      "description": "Brown leather wallet",
+      "location": "Main Gate",
+      "date": "2026-11-25"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 201', () => pm.response.to.have.status(201));
+      pm.collectionVariables.set('itemId', pm.response.json()._id);
+    language: text/javascript
+order: 5000

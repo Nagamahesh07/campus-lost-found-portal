@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/claims"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: text
+  content: |-
+    {
+      "itemId": "{{itemId}}",
+      "message": "This is my wallet, it has my college ID inside."
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 201', () => pm.response.to.have.status(201));
+      pm.collectionVariables.set('claimId', pm.response.json()._id);
+    language: text/javascript
+order: 9000

@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/items"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "X",
+      "type": "lost",
+      "category": "Other",
+      "description": "x",
+      "location": "x",
+      "date": "2026-11-25"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Status is 401', () => pm.response.to.have.status(401));
+    language: text/javascript
+order: 10000

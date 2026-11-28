@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Campus Lost & Found</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav id="nav" aria-label="Main navigation"></nav>
+  <header class="hero">
+    <div class="container">
+      <h1>Find what you lost. Return what you found.</h1>
+      <p>Every item reported on campus in one place. Search the listings, report an item, or claim what is yours.</p>
+      <form id="filterForm" class="filters" role="search">
+        <input class="wide" type="search" id="search" name="search" placeholder="Search by keyword (e.g. wallet, calculator)" aria-label="Keyword">
+        <select id="category" aria-label="Category"><option value="">All categories</option></select>
+        <input type="text" id="location" placeholder="Location" aria-label="Location">
+        <select id="type" aria-label="Listing type">
+          <option value="">Lost &amp; found</option><option value="lost">Lost</option><option value="found">Found</option>
+        </select>
+        <select id="sort" aria-label="Sort by date">
+          <option value="newest">Newest first</option><option value="oldest">Oldest first</option>
+        </select>
+        <button class="btn accent" type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+  <main class="container">
+    <div class="section-head">
+      <h2 id="heading">Recently reported</h2>
+      <button class="btn secondary small" id="reset" type="button">Clear filters</button>
+    </div>
+    <div id="results" class="grid" aria-live="polite"></div>
+  </main>
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

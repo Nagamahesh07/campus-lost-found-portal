@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report an item | Campus Lost & Found</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav id="nav" aria-label="Main navigation"></nav>
+  <main class="container narrow">
+    <div class="panel">
+      <h1>Report an item</h1>
+      <div id="error" class="alert error" hidden></div>
+      <form id="reportForm" novalidate>
+        <label for="type">What happened?</label>
+        <select id="type" required>
+          <option value="lost">I lost an item</option>
+          <option value="found">I found an item</option>
+        </select>
+        <label for="title">Item name</label>
+        <input id="title" type="text" maxlength="100" required placeholder="e.g. Black wallet">
+        <div id="dupBox" class="alert warn" hidden></div>
+        <label for="category">Category</label>
+        <select id="category" required><option value="">Choose a category</option></select>
+        <label for="description">Description</label>
+        <textarea id="description" rows="4" maxlength="1000" required placeholder="Colour, brand, marks, what was inside"></textarea>
+        <label for="location">Where?</label>
+        <input id="location" type="text" required placeholder="e.g. Central Library">
+        <label for="date">Date</label>
+        <input id="date" type="date" required>
+        <label for="image">Photo (optional, max 2 MB)</label>
+        <input id="image" type="file" accept="image/*">
+        <p><button class="btn" type="submit">Submit report</button></p>
+      </form>
+    </div>
+  </main>
+  <script type="module" src="/js/report.js"></script>
+</body>
+</html>

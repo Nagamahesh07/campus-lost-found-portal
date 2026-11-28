@@ -1,0 +1,8 @@
+$kind: collection
+description: ""
+variables:
+  baseUrl: http://localhost:5000
+  adminToken: ""
+  userToken: ""
+  itemId: ""
+  claimId: ""

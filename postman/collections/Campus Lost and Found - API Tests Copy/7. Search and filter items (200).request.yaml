@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/items?type=found&category=Accessories&sort=newest"
+method: GET
+queryParams:
+  type: found
+  category: Accessories
+  sort: newest
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      pm.test('All results are found items', () => pm.response.json().forEach(i => pm.expect(i.type).to.eql('found')));
+    language: text/javascript
+order: 7000
